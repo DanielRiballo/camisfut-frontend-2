@@ -1,0 +1,37 @@
+<section class="archivo">
+
+  <div class="cabecera">
+    <h1>ARCHIVO HISTÓRICO</h1>
+    <p>Las camisetas que hicieron historia en el fútbol</p>
+  </div>
+
+  <p *ngIf="cargando" class="mensaje">
+    Cargando camisetas...
+  </p>
+
+  <div class="productos" *ngIf="!cargando">
+
+    <div class="producto" *ngFor="let camiseta of camisetas">
+
+      <img
+        [src]="camiseta.imagen_url"
+        [alt]="camiseta.nombre"
+      >
+
+      <h3>{{ camiseta.nombre }}</h3>
+
+      <p class="precio">
+        {{ camiseta.precio | number:'1.2-2' }} €
+      </p>
+
+      <button>Ver camiseta</button>
+
+    </div>
+
+  </div>
+
+  <p *ngIf="!cargando && camisetas.length === 0">
+    No se han encontrado camisetas.
+  </p>
+
+</section>
