@@ -1,24 +1,61 @@
-<header>
-  <h1>CAMISFUT</h1>
 
-  <nav>
-    <a href="#colecciones">Colecciones</a>
-    <a href="#descuentos">Descuentos</a>
-  </nav>
+<header class="cabecera">
+  <div class="contenedor">
+    <h1>⚽ CAMISFUT</h1>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#historico">Histórico</a>
+      <a href="#personalizador">Personalizar</a>
+      <a href="#duelo">Comparar</a>
+      <a href="#chollos">Ofertas</a>
+      <a href="#mapa">Equipos</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#tallas">Tallas</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-  <section id="colecciones">
-    <app-colecciones></app-colecciones>
+  <section id="inicio" class="bienvenida">
+    <h2>Vive tu pasión por el fútbol</h2>
+    <p>Encuentra tus camisetas favoritas y lleva los colores de tu equipo.</p>
+    <a href="#historico" class="boton">Descubrir camisetas</a>
   </section>
 
-  <section id="descuentos">
-    <app-descuentos></app-descuentos>
+  <section id="historico" class="seccion">
+    <app-archivo-historico></app-archivo-historico>
+  </section>
+
+  <section id="personalizador" class="seccion">
+    <app-personalizador-kit></app-personalizador-kit>
+  </section>
+
+  <section id="duelo" class="seccion">
+    <app-duelo-equipaciones></app-duelo-equipaciones>
+  </section>
+
+  <section id="chollos" class="seccion">
+    <app-chollos-futboleros></app-chollos-futboleros>
+  </section>
+
+  <section id="mapa" class="seccion">
+    <app-mapa-futbolero></app-mapa-futbolero>
+  </section>
+
+  <section id="ranking" class="seccion">
+    <app-ranking-aficion></app-ranking-aficion>
+  </section>
+
+  <section id="tallas" class="seccion">
+    <app-guia-de-tallas></app-guia-de-tallas>
   </section>
 
 </main>
 
-<footer>
-  <p>© 2026 CAMISFUT - Tu tienda de camisetas de fútbol</p>
+<footer class="pie">
+  <h3>⚽ CAMISFUT</h3>
+  <p>Tu tienda de camisetas de fútbol</p>
+  <p>© 2026 CAMISFUT - Todos los derechos reservados</p>
 </footer>

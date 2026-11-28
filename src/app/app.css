@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -5,47 +6,130 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
+  background-color: #f5f6f5;
+  color: #222;
 }
 
-header {
-  background: #171717;
+/* CABECERA */
+.cabecera {
+  background-color: #171717;
   color: white;
-  padding: 20px 40px;
+  padding: 18px 40px;
+}
+
+.cabecera .contenedor {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: 1200px;
+  margin: auto;
 }
 
-header h1 {
-  color: #16833c;
+.cabecera h1 {
+  color: #20a653;
   margin: 0;
+  font-size: 30px;
+  letter-spacing: 1px;
 }
 
 nav {
   display: flex;
-  gap: 25px;
+  gap: 30px;
 }
 
 nav a {
   color: white;
   text-decoration: none;
   font-weight: bold;
+  transition: color 0.3s;
 }
 
 nav a:hover {
-  color: #16833c;
+  color: #20a653;
 }
 
-footer {
-  background: #171717;
+/* PORTADA */
+.bienvenida {
+  background: linear-gradient(135deg, #171717, #244b32);
   color: white;
   text-align: center;
+  padding: 90px 20px;
+}
+
+.bienvenida h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.bienvenida p {
+  font-size: 17px;
+  color: #dddddd;
+  margin-bottom: 30px;
+}
+
+.boton {
+  display: inline-block;
+  background-color: #20a653;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.boton:hover {
+  background-color: #16833c;
+}
+
+/* SECCIONES */
+.seccion {
+  max-width: 1200px;
+  margin: 40px auto;
   padding: 20px;
 }
 
+/* PIE DE PÁGINA */
+.pie {
+  background-color: #171717;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 50px;
+}
+
+.pie h3 {
+  color: #20a653;
+  margin-bottom: 10px;
+}
+
+.pie p {
+  margin: 8px 0;
+  color: #cccccc;
+}
+
+/* DISEÑO PARA MÓVILES */
 @media (max-width: 600px) {
-  header {
+  .cabecera .contenedor {
     flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
     gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bienvenida {
+    padding: 60px 20px;
+  }
+
+  .bienvenida h2 {
+    font-size: 27px;
+  }
+
+  .seccion {
+    padding: 10px;
   }
 }
