@@ -1,71 +1,355 @@
+
 .archivo {
-  padding: 45px 6%;
-  background: #f5f5f5;
-  min-height: 100vh;
+  width: 90%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 55px 0;
+  color: #202820;
 }
 
 .cabecera {
   text-align: center;
-  margin-bottom: 45px;
+  background: linear-gradient(135deg, #10271d, #205239);
+  color: white;
+  padding: 55px 20px;
+  border-radius: 14px;
+  margin-bottom: 55px;
+}
+
+.etiqueta,
+.subtitulo {
+  color: #24b765;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .cabecera h1 {
-  font-size: 38px;
-  font-weight: bold;
-  color: #151515;
+  font-size: 36px;
+  margin: 15px 0;
+  font-weight: 800;
 }
 
 .cabecera p {
-  color: #777;
-  font-size: 17px;
+  color: #dce9df;
+  font-size: 15px;
+}
+
+.resumen {
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+  margin-top: 30px;
+}
+
+.resumen div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resumen strong {
+  font-size: 27px;
+  color: #35d477;
+}
+
+.resumen span {
+  font-size: 13px;
+  color: #e0e9e2;
+}
+
+.bloque-coleccion {
+  margin-bottom: 55px;
+}
+
+.titulo-coleccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border-bottom: 2px solid #e8eee9;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.titulo-coleccion h2 {
+  font-size: 25px;
+  margin: 7px 0 0;
+  color: #173c28;
+}
+
+.contador {
+  background: #e7f5eb;
+  color: #188447;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .productos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .producto {
   background: white;
-  padding: 18px;
+  border: 1px solid #e8ece9;
   border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-  transition: 0.3s;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .producto:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
 }
 
-.producto img {
+.imagen-producto {
+  height: 245px;
+  background: #f2f5f2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.imagen-producto img {
   width: 100%;
-  height: 230px;
+  height: 100%;
   object-fit: contain;
+  padding: 15px;
+  transition: transform 0.3s;
 }
 
-.producto h3 {
-  font-size: 16px;
-  margin: 15px 0;
+.producto:hover .imagen-producto img {
+  transform: scale(1.06);
 }
 
-.precio {
-  font-size: 21px;
+.imagen-provisional {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  color: #23643d;
+  background: linear-gradient(145deg, #e6f0e8, #d2e6d7);
+}
+
+.imagen-provisional span {
+  font-size: 75px;
+}
+
+.imagen-provisional small {
   font-weight: bold;
-  color: #e30613;
+  letter-spacing: 3px;
+  margin-top: 10px;
 }
 
-.producto button {
-  background: #151515;
+.numero {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #173c28;
   color: white;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.informacion {
+  padding: 17px;
+}
+
+.informacion h3 {
+  font-size: 15px;
+  min-height: 38px;
+  margin: 0 0 15px;
+  color: #263b2d;
+}
+
+.datos-producto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.datos-producto strong {
+  font-size: 19px;
+  color: #19964c;
+}
+
+.datos-producto span {
+  color: #777;
+  font-size: 11px;
+}
+
+.boton-ver {
+  width: 100%;
+  background: #1d9e50;
   border: none;
-  padding: 11px 22px;
   border-radius: 6px;
+  color: white;
+  padding: 11px;
+  font-weight: bold;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.boton-ver:hover {
+  background: #126d36;
 }
 
 .mensaje {
   text-align: center;
-  font-size: 18px;
+  padding: 30px;
+  font-size: 16px;
+}
+
+@media (max-width: 950px) {
+  .productos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .productos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .archivo {
+    width: 94%;
+  }
+
+  .cabecera h1 {
+    font-size: 27px;
+  }
+
+  .imagen-producto {
+    height: 190px;
+  }
+
+  .titulo-coleccion h2 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .productos {
+    grid-template-columns: 1fr;
+  }
+}
+.menu-categorias {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.menu-categorias button {
+  padding: 12px 22px;
+  border: 1px solid #244c3a;
+  border-radius: 25px;
+  background: white;
+  color: #244c3a;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-categorias button:hover,
+.menu-categorias button.activo {
+  background: #174b35;
+  color: white;
+}
+
+.titulo-coleccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 20px;
+}
+
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.modal-camiseta {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 850px;
+  border-radius: 18px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.cerrar-modal {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: none;
+  background: none;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.modal-imagen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 350px;
+  background: #f5f7f5;
+  border-radius: 12px;
+}
+
+.modal-imagen img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.modal-informacion h2 {
+  color: #174b35;
+  margin: 15px 0;
+}
+
+.modal-informacion h3 {
+  font-size: 26px;
+}
+
+.modal-informacion span {
+  color: #668574;
+  font-weight: bold;
+}
+
+@media (max-width: 650px) {
+  .modal-camiseta {
+    grid-template-columns: 1fr;
+    padding: 25px;
+    gap: 15px;
+  }
+
+  .modal-imagen {
+    min-height: 220px;
+  }
+
+  .modal-imagen img {
+    max-height: 280px;
+  }
 }

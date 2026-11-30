@@ -1,37 +1,206 @@
+
 <section class="archivo">
 
-  <div class="cabecera">
+  <header class="cabecera">
+    <span class="etiqueta">CAMISFUT COLLECTION</span>
+
     <h1>ARCHIVO HISTÓRICO</h1>
-    <p>Las camisetas que hicieron historia en el fútbol</p>
-  </div>
 
-  <p *ngIf="cargando" class="mensaje">
-    Cargando camisetas...
-  </p>
+    <p>Descubre las equipaciones que han marcado la historia del fútbol.</p>
 
-  <div class="productos" *ngIf="!cargando">
+    <div class="resumen">
+      <div>
+        <strong>{{ camisetas.length }}</strong>
+        <span>Camisetas</span>
+      </div>
 
-    <div class="producto" *ngFor="let camiseta of camisetas">
+      <div>
+        <strong>{{ grupos.length }}</strong>
+        <span>Colecciones</span>
+      </div>
+    </div>
+  </header>
 
-      <img
-        [src]="camiseta.imagen_url"
-        [alt]="camiseta.nombre"
-      >
+  @if (cargando) {
+    <p class="mensaje">Cargando camisetas...</p>
+  }
 
-      <h3>{{ camiseta.nombre }}</h3>
+  @if (error) {
+    <p class="mensaje">No se han podido cargar las camisetas.</p>
+  }
 
-      <p class="precio">
-        {{ camiseta.precio | number:'1.2-2' }} €
-      </p>
+  @if (!cargando && !error) {
 
-      <button>Ver camiseta</button>
+    <nav class="menu-categorias">
+      <button
+        type="button"
+        [class.activo]="categoriaSeleccionada === null"
+        (click)="seleccionarCategoria(null)">
+        Todas
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="categoriaSeleccionada === 1"
+        (click)="seleccionarCategoria(1)">
+        Actuales
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="categoriaSeleccionada === 2"
+        (click)="seleccionarCategoria(2)">
+        Retro
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="categoriaSeleccionada === 3"
+        (click)="seleccionarCategoria(3)">
+        Selecciones
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="categoriaSeleccionada === 4"
+        (click)="seleccionarCategoria(4)">
+        Fan Version
+      </button>
+
+      <button
+        type="button"
+        [class.activo]="categoriaSeleccionada === 5"
+        (click)="seleccionarCategoria(5)">
+        Históricas
+      </button>
+    </nav>
+
+    @for (grupo of grupos; track grupo.id) {
+
+      @if (categoriaSeleccionada === null || categoriaSeleccionada === grupo.id) {
+
+        <div class="bloque-coleccion">
+
+          <div class="titulo-coleccion">
+            <div>
+              <span class="subtitulo">CAMISFUT COLLECTION</span>
+              <h2>{{ grupo.nombre }}</h2>
+            </div>
+
+            <span class="contador">
+              {{ grupo.camisetas.length }} camisetas
+            </span>
+          </div>
+
+          <div class="productos">
+
+            @for (camiseta of grupo.camisetas; track camiseta.id) {
+
+              <article class="producto">
+
+                <div class="imagen-producto">
+
+                  @if (imagenDe(camiseta.id)) {
+                    <img
+                      [src]="imagenDe(camiseta.id)"
+                      [alt]="camiseta.nombre"
+                      loading="lazy">
+                  } @else {
+                    <div class="imagen-provisional">
+                      <span>⚽</span>
+                      <small>CAMISFUT</small>
+                    </div>
+                  }
+
+                  <span class="numero">#{{ camiseta.id }}</span>
+                </div>
+
+                <div class="informacion">
+                  <h3>{{ camiseta.nombre }}</h3>
+
+                  <div class="datos-producto">
+                    <strong>{{ camiseta.precio | number:'1.2-2' }} €</strong>
+                    <span>Stock: {{ camiseta.stock }}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="boton-ver"
+                    (click)="abrirCamiseta(camiseta)">
+                    Ver camiseta
+                  </button>
+                </div>
+
+              </article>
+
+            }
+
+          </div>
+        </div>
+
+      }
+
+    }
+
+  }
+
+  <!-- VENTANA PARA VER LA CAMISETA EN GRANDE -->
+
+  @if (camisetaSeleccionada) {
+
+    <div class="modal-fondo" (click)="cerrarCamiseta()">
+
+      <div class="modal-camiseta" (click)="$event.stopPropagation()">
+
+        <button
+          type="button"
+          class="cerrar-modal"
+          (click)="cerrarCamiseta()">
+          ×
+        </button>
+
+        <div class="modal-imagen">
+
+          @if (imagenDe(camisetaSeleccionada.id)) {
+            <img
+              [src]="imagenDe(camisetaSeleccionada.id)"
+              [alt]="camisetaSeleccionada.nombre">
+          } @else {
+            <div class="imagen-provisional">
+              <span>⚽</span>
+              <small>CAMISFUT</small>
+            </div>
+          }
+
+        </div>
+
+        <div class="modal-informacion">
+
+          <span>CAMISFUT COLLECTION</span>
+
+          <h2>{{ camisetaSeleccionada.nombre }}</h2>
+
+          <h3>
+            {{ camisetaSeleccionada.precio | number:'1.2-2' }} €
+          </h3>
+
+          <p>
+            Unidades disponibles: {{ camisetaSeleccionada.stock }}
+          </p>
+
+          <button
+            type="button"
+            class="boton-ver"
+            (click)="cerrarCamiseta()">
+            Volver al archivo
+          </button>
+
+        </div>
+
+      </div>
 
     </div>
 
-  </div>
-
-  <p *ngIf="!cargando && camisetas.length === 0">
-    No se han encontrado camisetas.
-  </p>
+  }
 
 </section>
