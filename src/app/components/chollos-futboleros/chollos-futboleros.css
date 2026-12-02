@@ -1,0 +1,188 @@
+
+.chollos {
+  padding: 60px 30px;
+  background: #f5f8f5;
+  border-radius: 18px;
+}
+
+.cabecera-chollos {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.cabecera-chollos span {
+  color: #16833c;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.cabecera-chollos h2 {
+  color: #173c2b;
+  font-size: 36px;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.cabecera-chollos p {
+  color: #66756b;
+  font-size: 16px;
+}
+
+.total-ofertas {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 9px 18px;
+  background: #173c2b;
+  color: white;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.rejilla-ofertas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.tarjeta-oferta {
+  position: relative;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-oferta:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.etiqueta-descuento {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: #16833c;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.imagen-oferta {
+  height: 230px;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8faf8;
+}
+
+.imagen-oferta img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+.informacion-oferta {
+  padding: 20px;
+}
+
+.marca {
+  color: #16833c;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.informacion-oferta h3 {
+  color: #173c2b;
+  font-size: 16px;
+  min-height: 42px;
+  margin: 12px 0;
+}
+
+.precios {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.precio-antiguo {
+  color: #999;
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+.precio-nuevo {
+  color: #16833c;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.ahorro {
+  color: #16833c;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.stock {
+  border-top: 1px solid #eeeeee;
+  padding-top: 12px;
+  color: #777;
+  font-size: 12px;
+}
+
+.mensaje {
+  text-align: center;
+  padding: 35px;
+  color: #16833c;
+  font-weight: bold;
+}
+
+@media (max-width: 1100px) {
+  .rejilla-ofertas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .rejilla-ofertas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .chollos {
+    padding: 40px 12px;
+  }
+
+  .cabecera-chollos h2 {
+    font-size: 27px;
+  }
+
+  .imagen-oferta {
+    height: 180px;
+  }
+
+  .imagen-oferta img {
+    max-height: 155px;
+  }
+
+  .informacion-oferta {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .rejilla-ofertas {
+    grid-template-columns: 1fr;
+  }
+}

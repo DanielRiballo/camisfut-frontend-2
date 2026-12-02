@@ -1,1 +1,64 @@
-<p>chollos-futboleros works!</p>
+
+<section class="chollos">
+
+  <div class="cabecera-chollos">
+    <span>CAMISFUT SALE</span>
+    <h2>OFERTAS FUTBOLERAS</h2>
+    <p>Las mejores equipaciones al mejor precio.</p>
+    <div class="total-ofertas">10 OFERTAS DISPONIBLES</div>
+  </div>
+
+  @if (cargando) {
+    <p class="mensaje">Cargando ofertas...</p>
+  } @else if (error) {
+    <p class="mensaje">No se han podido cargar las ofertas.</p>
+  } @else {
+
+    <div class="rejilla-ofertas">
+
+      @for (oferta of ofertas; track oferta.camiseta.id) {
+        <article class="tarjeta-oferta">
+
+          <div class="etiqueta-descuento">
+            -{{ oferta.descuento }}%
+          </div>
+
+          <div class="imagen-oferta">
+            <img
+              [src]="oferta.camiseta.imagen_url"
+              [alt]="oferta.camiseta.nombre"
+            >
+          </div>
+
+          <div class="informacion-oferta">
+            <span class="marca">CAMISFUT COLLECTION</span>
+
+            <h3>{{ oferta.camiseta.nombre }}</h3>
+
+            <div class="precios">
+              <span class="precio-antiguo">
+                {{ oferta.precioOriginal | number:'1.2-2' }} €
+              </span>
+
+              <span class="precio-nuevo">
+                {{ oferta.precioOferta | number:'1.2-2' }} €
+              </span>
+            </div>
+
+            <p class="ahorro">
+              Ahorras {{ (oferta.precioOriginal - oferta.precioOferta) | number:'1.2-2' }} €
+            </p>
+
+            <div class="stock">
+              {{ oferta.camiseta.stock }} unidades disponibles
+            </div>
+          </div>
+
+        </article>
+      }
+
+    </div>
+
+  }
+
+</section>

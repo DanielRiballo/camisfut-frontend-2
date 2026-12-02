@@ -1,1 +1,90 @@
-<p>duelo-equipaciones works!</p>
+
+<section class="duelo">
+
+  <div class="cabecera-duelo">
+    <span>CAMISFUT COMPARISON</span>
+    <h2>DUelo DE EQUIPACIONES</h2>
+    <p>Elige dos camisetas y descubre cuál es tu favorita.</p>
+  </div>
+
+  @if (cargando) {
+    <p class="mensaje">Cargando camisetas...</p>
+  } @else {
+
+    <div class="selecciones">
+
+      <div class="seleccion">
+        <label for="camiseta1">Primera camiseta</label>
+        <select id="camiseta1" (change)="seleccionarCamiseta1($any($event.target).value)">
+          <option value="">Selecciona una camiseta</option>
+          @for (camiseta of camisetas; track camiseta.id) {
+            <option [value]="camiseta.id">{{ camiseta.nombre }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="seleccion">
+        <label for="camiseta2">Segunda camiseta</label>
+        <select id="camiseta2" (change)="seleccionarCamiseta2($any($event.target).value)">
+          <option value="">Selecciona una camiseta</option>
+          @for (camiseta of camisetas; track camiseta.id) {
+            <option [value]="camiseta.id">{{ camiseta.nombre }}</option>
+          }
+        </select>
+      </div>
+
+    </div>
+
+    <div class="comparacion">
+
+      <div class="tarjeta">
+        @if (camiseta1) {
+          <div class="imagen-camiseta">
+            <img [src]="camiseta1.imagen_url" [alt]="camiseta1.nombre">
+          </div>
+          <h3>{{ camiseta1.nombre }}</h3>
+          <p class="precio">{{ camiseta1.precio | number:'1.2-2' }} €</p>
+          <p>Stock: {{ camiseta1.stock }} unidades</p>
+        } @else {
+          <div class="vacio">1</div>
+          <h3>Primera equipación</h3>
+          <p>Selecciona una camiseta</p>
+        }
+      </div>
+
+      <div class="versus">VS</div>
+
+      <div class="tarjeta">
+        @if (camiseta2) {
+          <div class="imagen-camiseta">
+            <img [src]="camiseta2.imagen_url" [alt]="camiseta2.nombre">
+          </div>
+          <h3>{{ camiseta2.nombre }}</h3>
+          <p class="precio">{{ camiseta2.precio | number:'1.2-2' }} €</p>
+          <p>Stock: {{ camiseta2.stock }} unidades</p>
+        } @else {
+          <div class="vacio">2</div>
+          <h3>Segunda equipación</h3>
+          <p>Selecciona una camiseta</p>
+        }
+      </div>
+
+    </div>
+
+    @if (camiseta1 && camiseta2) {
+      <div class="resultado">
+        <h3>RESULTADO DE LA COMPARACIÓN</h3>
+        <p>Diferencia de precio: {{ diferenciaPrecio() | number:'1.2-2' }} €</p>
+        @if (camiseta1.precio < camiseta2.precio) {
+          <p>{{ camiseta1.nombre }} es más económica.</p>
+        } @else if (camiseta2.precio < camiseta1.precio) {
+          <p>{{ camiseta2.nombre }} es más económica.</p>
+        } @else {
+          <p>Las dos camisetas tienen el mismo precio.</p>
+        }
+      </div>
+    }
+
+  }
+
+</section>

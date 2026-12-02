@@ -1,1 +1,130 @@
-<p>personalizador-kit works!</p>
+
+<section class="personalizador">
+
+  <div class="encabezado-personalizador">
+    <span class="etiqueta-personalizador">CAMISFUT CUSTOM</span>
+    <h2>PERSONALIZA TU <span>EQUIPACIÓN</span></h2>
+    <p>Diseña una camiseta única con tus colores, tu nombre y tu número.</p>
+  </div>
+
+  <div class="personalizador-contenido">
+
+    <div class="zona-vista">
+      <div class="vista-cabecera">
+        <span>VISTA PREVIA</span>
+        <span class="punto-activo"> EN DIRECTO</span>
+      </div>
+
+      <div class="escenario-camiseta">
+        <div class="camiseta" [style.background]="color">
+          <div class="cuello"></div>
+          <div class="manga manga-izquierda"></div>
+          <div class="manga manga-derecha"></div>
+
+          <div class="escudo">⚽</div>
+
+          <div class="detalles-camiseta">
+            <span class="nombre-camiseta">{{ nombre || 'TU NOMBRE' }}</span>
+            <strong class="numero-camiseta">{{ numero }}</strong>
+            <span class="marca-camiseta">CAMISFUT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nombre-equipo">
+        {{ equipo }}
+      </div>
+
+      <div class="resumen-talla">
+        TALLA SELECCIONADA: <strong>{{ talla }}</strong>
+      </div>
+    </div>
+
+    <div class="zona-controles">
+
+      <div class="grupo-control">
+        <h3><span>01</span> Nombre de la camiseta</h3>
+        <label for="nombre">Nombre personalizado</label>
+        <input
+          id="nombre"
+          type="text"
+          maxlength="12"
+          [value]="nombre"
+          (input)="cambiarNombre($any($event.target).value)"
+          placeholder="Escribe tu nombre">
+        <small>Máximo 12 caracteres.</small>
+      </div>
+
+      <div class="grupo-control">
+        <h3><span>02</span> Número</h3>
+        <label for="numero">Elige tu dorsal</label>
+        <input
+          id="numero"
+          type="number"
+          min="0"
+          max="99"
+          [value]="numero"
+          (input)="cambiarNumero($any($event.target).value)">
+      </div>
+
+      <div class="grupo-control">
+        <h3><span>03</span> Color</h3>
+        <label>Selecciona tu color favorito</label>
+
+        <div class="colores">
+          @for (c of colores; track c.valor) {
+            <button
+              type="button"
+              class="color-opcion"
+              [style.background]="c.valor"
+              [class.seleccionado]="color === c.valor"
+              [attr.aria-label]="c.nombre"
+              [title]="c.nombre"
+              (click)="cambiarColor(c.valor)">
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grupo-control">
+        <h3><span>04</span> Talla</h3>
+        <label>Selecciona tu talla</label>
+
+        <div class="tallas">
+          @for (t of tallas; track t) {
+            <button
+              type="button"
+              [class.talla-activa]="talla === t"
+              (click)="cambiarTalla(t)">
+              {{ t }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grupo-control">
+        <h3><span>05</span> Nombre del equipo</h3>
+        <label for="equipo">Personaliza el nombre de tu equipación</label>
+        <input
+          id="equipo"
+          type="text"
+          maxlength="25"
+          [value]="equipo"
+          (input)="equipo = $any($event.target).value">
+      </div>
+
+      <div class="acciones-personalizador">
+        <button type="button" class="boton-reiniciar" (click)="reiniciar()">
+          REINICIAR DISEÑO
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="mensaje-personalizador">
+    <span>⚽</span>
+    <p>Tu camiseta, tus colores, tu estilo. ¡Diseña algo único!</p>
+  </div>
+
+</section>

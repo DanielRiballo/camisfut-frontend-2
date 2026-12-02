@@ -1,0 +1,175 @@
+
+.duelo {
+  padding: 60px 30px;
+  background: #f5f8f5;
+  border-radius: 18px;
+}
+
+.cabecera-duelo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cabecera-duelo span {
+  color: #16833c;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.cabecera-duelo h2 {
+  color: #173c2b;
+  font-size: 34px;
+  margin: 12px 0;
+  font-weight: 900;
+}
+
+.cabecera-duelo p {
+  color: #66756b;
+}
+
+.selecciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto 35px;
+}
+
+.seleccion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seleccion label {
+  font-weight: bold;
+  color: #173c2b;
+}
+
+.seleccion select {
+  padding: 14px;
+  border: 1px solid #d5dfd7;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.seleccion select:focus {
+  border-color: #16833c;
+}
+
+.comparacion {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 25px;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  min-height: 350px;
+}
+
+.imagen-camiseta {
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.imagen-camiseta img {
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.tarjeta h3 {
+  color: #173c2b;
+  font-size: 18px;
+}
+
+.tarjeta p {
+  color: #66756b;
+}
+
+.tarjeta .precio {
+  color: #16833c;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.vacio {
+  width: 150px;
+  height: 200px;
+  margin: 15px auto;
+  background: #edf2ed;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #16833c;
+  font-size: 55px;
+  font-weight: bold;
+}
+
+.versus {
+  color: #16833c;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.resultado {
+  max-width: 700px;
+  margin: 35px auto 0;
+  padding: 25px;
+  background: #173c2b;
+  color: white;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.resultado h3 {
+  margin-top: 0;
+  letter-spacing: 1px;
+}
+
+.resultado p {
+  color: #e2eee5;
+}
+
+.mensaje {
+  text-align: center;
+  padding: 30px;
+  color: #16833c;
+}
+
+@media (max-width: 700px) {
+  .duelo {
+    padding: 40px 15px;
+  }
+
+  .selecciones {
+    grid-template-columns: 1fr;
+  }
+
+  .comparacion {
+    grid-template-columns: 1fr;
+  }
+
+  .versus {
+    text-align: center;
+  }
+
+  .cabecera-duelo h2 {
+    font-size: 27px;
+  }
+}
