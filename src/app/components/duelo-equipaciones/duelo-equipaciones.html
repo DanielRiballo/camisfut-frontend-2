@@ -3,12 +3,14 @@
 
   <div class="cabecera-duelo">
     <span>CAMISFUT COMPARISON</span>
-    <h2>DUelo DE EQUIPACIONES</h2>
+    <h2>DUELO DE EQUIPACIONES</h2>
     <p>Elige dos camisetas y descubre cuál es tu favorita.</p>
   </div>
 
   @if (cargando) {
     <p class="mensaje">Cargando camisetas...</p>
+  } @else if (error) {
+    <p class="mensaje">No se han podido cargar las camisetas.</p>
   } @else {
 
     <div class="selecciones">
@@ -40,7 +42,11 @@
       <div class="tarjeta">
         @if (camiseta1) {
           <div class="imagen-camiseta">
-            <img [src]="camiseta1.imagen_url" [alt]="camiseta1.nombre">
+            <img
+              [src]="'/img/' + camiseta1.imagen_url"
+              [alt]="camiseta1.nombre"
+              loading="lazy"
+            >
           </div>
           <h3>{{ camiseta1.nombre }}</h3>
           <p class="precio">{{ camiseta1.precio | number:'1.2-2' }} €</p>
@@ -57,7 +63,11 @@
       <div class="tarjeta">
         @if (camiseta2) {
           <div class="imagen-camiseta">
-            <img [src]="camiseta2.imagen_url" [alt]="camiseta2.nombre">
+            <img
+              [src]="'/img/' + camiseta2.imagen_url"
+              [alt]="camiseta2.nombre"
+              loading="lazy"
+            >
           </div>
           <h3>{{ camiseta2.nombre }}</h3>
           <p class="precio">{{ camiseta2.precio | number:'1.2-2' }} €</p>
@@ -74,7 +84,12 @@
     @if (camiseta1 && camiseta2) {
       <div class="resultado">
         <h3>RESULTADO DE LA COMPARACIÓN</h3>
-        <p>Diferencia de precio: {{ diferenciaPrecio() | number:'1.2-2' }} €</p>
+
+        <p>
+          Diferencia de precio:
+          {{ diferenciaPrecio() | number:'1.2-2' }} €
+        </p>
+
         @if (camiseta1.precio < camiseta2.precio) {
           <p>{{ camiseta1.nombre }} es más económica.</p>
         } @else if (camiseta2.precio < camiseta1.precio) {

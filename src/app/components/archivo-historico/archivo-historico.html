@@ -100,17 +100,11 @@
 
                 <div class="imagen-producto">
 
-                  @if (imagenDe(camiseta.id)) {
-                    <img
-                      [src]="imagenDe(camiseta.id)"
-                      [alt]="camiseta.nombre"
-                      loading="lazy">
-                  } @else {
-                    <div class="imagen-provisional">
-                      <span>⚽</span>
-                      <small>CAMISFUT</small>
-                    </div>
-                  }
+                  <img
+                    [src]="'/img/' + camiseta.imagen_url"
+                    [alt]="camiseta.nombre"
+                    loading="lazy"
+                  >
 
                   <span class="numero">#{{ camiseta.id }}</span>
                 </div>
@@ -144,33 +138,25 @@
 
   }
 
-  <!-- VENTANA PARA VER LA CAMISETA EN GRANDE -->
-
   @if (camisetaSeleccionada) {
 
-    <div class="modal-fondo" (click)="cerrarCamiseta()">
+    <div class="modal-fondo" (click)="cerrarModal()">
 
       <div class="modal-camiseta" (click)="$event.stopPropagation()">
 
         <button
           type="button"
           class="cerrar-modal"
-          (click)="cerrarCamiseta()">
+          (click)="cerrarModal()">
           ×
         </button>
 
         <div class="modal-imagen">
 
-          @if (imagenDe(camisetaSeleccionada.id)) {
-            <img
-              [src]="imagenDe(camisetaSeleccionada.id)"
-              [alt]="camisetaSeleccionada.nombre">
-          } @else {
-            <div class="imagen-provisional">
-              <span>⚽</span>
-              <small>CAMISFUT</small>
-            </div>
-          }
+          <img
+            [src]="'/img/' + camisetaSeleccionada.imagen_url"
+            [alt]="camisetaSeleccionada.nombre"
+          >
 
         </div>
 
@@ -191,7 +177,7 @@
           <button
             type="button"
             class="boton-ver"
-            (click)="cerrarCamiseta()">
+            (click)="cerrarModal()">
             Volver al archivo
           </button>
 

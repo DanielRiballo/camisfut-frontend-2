@@ -1,1 +1,46 @@
-<p>ranking-aficion works!</p>
+
+<section class="ranking">
+
+  <div class="cabecera">
+    <span>CAMISFUT FANS</span>
+    <h2>RANKING DE AFICIONES</h2>
+    <p>Las mejores aficiones del fútbol español.</p>
+  </div>
+
+  <div class="podio">
+    <div class="equipo-top">
+      <span class="medalla">🥇 TOP 1</span>
+      <img [src]="equipos[0].logo" [alt]="equipos[0].nombre">
+      <h3>{{ equipos[0].nombre }}</h3>
+      <strong>{{ equipos[0].puntos }} puntos</strong>
+    </div>
+  </div>
+
+  <div class="lista-ranking">
+
+    <h3>CLASIFICACIÓN GENERAL</h3>
+
+    @for (equipo of equipos; track equipo.nombre; let i = $index) {
+
+      <div class="fila-equipo">
+
+        <span class="posicion">{{ i + 1 }}</span>
+
+        <img [src]="equipo.logo" [alt]="equipo.nombre">
+
+        <div class="datos-equipo">
+          <h4>{{ equipo.nombre }}</h4>
+          <span>{{ equipo.puntos }} puntos</span>
+        </div>
+
+        <button (click)="votar(equipo)">
+          VOTAR
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

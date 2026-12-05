@@ -25,8 +25,9 @@
 
           <div class="imagen-oferta">
             <img
-              [src]="oferta.camiseta.imagen_url"
+              [src]="'/img/' + oferta.camiseta.imagen_url"
               [alt]="oferta.camiseta.nombre"
+              loading="lazy"
             >
           </div>
 

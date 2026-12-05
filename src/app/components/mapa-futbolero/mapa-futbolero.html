@@ -1,1 +1,70 @@
-<p>mapa-futbolero works!</p>
+
+<section class="mapa">
+
+  <div class="cabecera">
+    <span>⚽ CAMISFUT EXPERIENCE</span>
+    <h2>MAPA FUTBOLERO</h2>
+    <p>Un recorrido por los grandes clubes del fútbol español.</p>
+  </div>
+
+  <div class="contenido">
+
+    <div class="lista-clubes">
+      <div class="titulo-lista">
+        <h3>🏆 CLUBES DE ESPAÑA</h3>
+        <span>{{ clubes.length }} EQUIPOS</span>
+      </div>
+
+      @for (club of clubes; track club.nombre) {
+        <button
+          [class.seleccionado]="clubSeleccionado.nombre === club.nombre"
+          (click)="seleccionarClub(club)">
+
+          <span class="icono-club">⚽</span>
+          <span>{{ club.nombre }}</span>
+          <span class="flecha">›</span>
+
+        </button>
+      }
+    </div>
+
+    <div class="informacion">
+
+      <div class="imagen-club">
+        <span>CAMISFUT CLUB</span>
+        <div class="balon">⚽</div>
+        <h2>{{ clubSeleccionado.nombre }}</h2>
+        <p>{{ clubSeleccionado.ciudad }}</p>
+      </div>
+
+      <div class="datos-club">
+
+        <h3>INFORMACIÓN DEL CLUB</h3>
+
+        <div class="dato">
+          <span> Ciudad</span>
+          <strong>{{ clubSeleccionado.ciudad }}</strong>
+        </div>
+
+        <div class="dato">
+          <span> Estadio</span>
+          <strong>{{ clubSeleccionado.estadio }}</strong>
+        </div>
+
+        <div class="dato">
+          <span> Fundación</span>
+          <strong>{{ clubSeleccionado.fundacion }}</strong>
+        </div>
+
+        <p class="descripcion">
+          Descubre la historia y la tradición de
+          {{ clubSeleccionado.nombre }}.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
