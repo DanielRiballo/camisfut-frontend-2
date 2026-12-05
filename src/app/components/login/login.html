@@ -1,0 +1,87 @@
+
+<section class="login">
+
+  <div class="login-caja">
+
+    <h1>CAMISFUT</h1>
+    <p class="subtitulo">EL FÚTBOL SE VISTE CON PASIÓN</p>
+
+    @if (!esRegistro) {
+      <h2>Iniciar sesión</h2>
+      <p>Entra en tu cuenta para disfrutar de CAMISFUT</p>
+
+      <form (ngSubmit)="iniciarSesion()">
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Correo electrónico"
+          [(ngModel)]="email"
+          required
+        >
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Contraseña"
+          [(ngModel)]="password"
+          required
+        >
+
+        <button type="submit">ENTRAR</button>
+
+      </form>
+
+      <p>¿Todavía no tienes cuenta?</p>
+      <button class="cambiar" (click)="esRegistro = true">
+        Crear cuenta
+      </button>
+    }
+
+    @if (esRegistro) {
+      <h2>Crear cuenta</h2>
+      <p>Únete a la comunidad CAMISFUT</p>
+
+      <form (ngSubmit)="registrar()">
+
+        <input
+          type="text"
+          name="nombre"
+          placeholder="Tu nombre"
+          [(ngModel)]="nombre"
+          required
+        >
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Correo electrónico"
+          [(ngModel)]="email"
+          required
+        >
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Contraseña"
+          [(ngModel)]="password"
+          required
+        >
+
+        <button type="submit">REGISTRARME</button>
+
+      </form>
+
+      <p>¿Ya tienes una cuenta?</p>
+      <button class="cambiar" (click)="esRegistro = false">
+        Iniciar sesión
+      </button>
+    }
+
+    @if (mensaje) {
+      <p class="mensaje">{{ mensaje }}</p>
+    }
+
+  </div>
+
+</section>

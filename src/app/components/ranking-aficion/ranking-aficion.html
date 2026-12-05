@@ -33,8 +33,8 @@
           <span>{{ equipo.puntos }} puntos</span>
         </div>
 
-        <button (click)="votar(equipo)">
-          VOTAR
+        <button (click)="votar(equipo)" [disabled]="cargando">
+          {{ miVoto === equipo.nombre ? 'Tu voto actual' : 'Votar' }}
         </button>
 
       </div>

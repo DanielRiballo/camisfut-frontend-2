@@ -1,0 +1,185 @@
+
+.guia {
+  padding: 60px 30px;
+  background: #f2f6f2;
+  border-radius: 20px;
+}
+
+.cabecera {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cabecera span {
+  color: #16833c;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.cabecera h2 {
+  color: #173c2b;
+  font-size: 38px;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.cabecera p {
+  color: #777;
+  font-size: 16px;
+}
+
+.contenido {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.calculadora,
+.tabla {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.calculadora h3,
+.tabla h3 {
+  color: #173c2b;
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.calculadora p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.calculadora input {
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.calculadora input:focus {
+  outline: none;
+  border-color: #16833c;
+}
+
+.calculadora button {
+  width: 100%;
+  padding: 14px;
+  background: #16833c;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.calculadora button:hover {
+  background: #105d2b;
+}
+
+.resultado {
+  margin-top: 20px;
+  padding: 20px;
+  background: #edf7ef;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.resultado span {
+  display: block;
+  color: #356447;
+}
+
+.resultado strong {
+  display: block;
+  color: #16833c;
+  font-size: 38px;
+  margin-top: 8px;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 10px;
+  border-bottom: 1px solid #eee;
+  color: #666;
+}
+
+.fila strong {
+  color: #16833c;
+  font-size: 17px;
+}
+
+.fila.encabezado {
+  background: #173c2b;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 15px 10px;
+}
+
+.consejos {
+  max-width: 1000px;
+  margin: 30px auto 0;
+  padding: 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.consejos h3 {
+  color: #173c2b;
+  font-size: 20px;
+}
+
+.consejos p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.aviso {
+  margin-top: 20px;
+  padding: 15px;
+  background: #edf7ef;
+  color: #356447;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+@media (max-width: 750px) {
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .guia {
+    padding: 35px 12px;
+  }
+
+  .cabecera h2 {
+    font-size: 29px;
+  }
+
+  .calculadora,
+  .tabla,
+  .consejos {
+    padding: 20px;
+  }
+
+  .fila {
+    gap: 10px;
+    font-size: 13px;
+  }
+}

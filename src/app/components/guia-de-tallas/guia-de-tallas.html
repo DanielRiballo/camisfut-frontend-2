@@ -1,1 +1,79 @@
-<p>guia-de-tallas works!</p>
+
+<section class="guia">
+
+  <div class="cabecera">
+    <span>CAMISFUT COLLECTION</span>
+    <h2>GUÍA DE TALLAS</h2>
+    <p>Encuentra la talla perfecta para tu camiseta de fútbol.</p>
+  </div>
+
+  <div class="contenido">
+
+    <div class="calculadora">
+
+      <h3>CALCULADORA DE TALLAS</h3>
+
+      <p>Introduce el contorno de tu pecho en centímetros:</p>
+
+      <input
+        type="number"
+        [(ngModel)]="pecho"
+        placeholder="Ejemplo: 96"
+        min="1">
+
+      <button type="button" (click)="calcularTalla()">
+        CALCULAR MI TALLA
+      </button>
+
+      @if (tallaRecomendada) {
+        <div class="resultado">
+          <span>Tu talla recomendada es:</span>
+          <strong>{{ tallaRecomendada }}</strong>
+        </div>
+      }
+
+    </div>
+
+    <div class="tabla">
+
+      <h3>TABLA DE TALLAS</h3>
+
+      <div class="fila encabezado">
+        <span>TALLA</span>
+        <span>MEDIDA DE PECHO</span>
+      </div>
+
+      @for (talla of tallas; track talla.nombre) {
+        <div class="fila">
+          <strong>{{ talla.nombre }}</strong>
+          <span>{{ talla.medida }}</span>
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+  <div class="consejos">
+
+    <h3>¿CÓMO MEDIRTE?</h3>
+
+    <p>
+      1. Rodea tu pecho con una cinta métrica.
+    </p>
+
+    <p>
+      2. Coloca la cinta a la altura de la parte más ancha del pecho.
+    </p>
+
+    <p>
+      3. Comprueba la medida en centímetros e introdúcela en nuestra calculadora.
+    </p>
+
+    <div class="aviso">
+      Las medidas son orientativas y pueden variar según el fabricante.
+    </div>
+
+  </div>
+
+</section>

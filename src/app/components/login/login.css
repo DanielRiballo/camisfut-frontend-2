@@ -1,0 +1,105 @@
+
+.login {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #101b16, #263d30);
+}
+
+.login-caja {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.login-caja h1 {
+  color: #16834a;
+  font-size: 34px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.subtitulo {
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.login-caja h2 {
+  color: #17251d;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.login-caja p {
+  color: #666;
+  font-size: 14px;
+}
+
+.login-caja form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.login-caja input {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.login-caja input:focus {
+  border-color: #16834a;
+}
+
+.login-caja button {
+  padding: 14px;
+  background: #16834a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-caja button:hover {
+  background: #106638;
+}
+
+.login-caja .cambiar {
+  background: transparent;
+  color: #16834a;
+  padding: 5px;
+  margin-top: 5px;
+}
+
+.login-caja .cambiar:hover {
+  color: #106638;
+  text-decoration: underline;
+}
+
+.mensaje {
+  margin-top: 20px;
+  padding: 12px;
+  background: #e8f5ed;
+  color: #16834a !important;
+  border-radius: 8px;
+}
+
+@media (max-width: 500px) {
+  .login-caja {
+    padding: 25px;
+  }
+}

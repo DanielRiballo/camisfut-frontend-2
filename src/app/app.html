@@ -1,124 +1,138 @@
 
-<header class="cabecera">
-  <div class="contenedor">
-    <a href="#inicio" class="logo">
-      <span class="logo-icono">⚽</span>
-      <span>CAMIS<span class="logo-destacado">FUT</span></span>
-    </a>
+@if (esLogin) {
+  <router-outlet></router-outlet>
+} @else {
 
-    <nav class="menu">
-      <a href="#inicio">Inicio</a>
-      <a href="#historico">Histórico</a>
-      <a href="#personalizador">Personalizar</a>
-      <a href="#duelo">Comparar</a>
-      <a href="#chollos">Ofertas</a>
-      <a href="#mapa">Equipos</a>
-      <a href="#ranking">Ranking</a>
-      <a href="#tallas">Tallas</a>
-    </nav>
-  </div>
-</header>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a href="#inicio" class="logo">
+        <span class="logo-icono">⚽</span>
+        <span>CAMIS<span class="logo-destacado">FUT</span></span>
+      </a>
 
-<main>
+      <nav class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#historico">Histórico</a>
+        <a href="#personalizador">Personalizar</a>
+        <a href="#duelo">Comparar</a>
+        <a href="#chollos">Ofertas</a>
+        <a href="#mapa">Equipos</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#tallas">Tallas</a>
 
-  <!-- PORTADA -->
-  <section id="inicio" class="bienvenida">
-    <div class="bienvenida-contenido">
-      <span class="etiqueta">CAMISFUT COLLECTION</span>
+        @if (usuario) {
+          <div class="usuario-menu">
+            <span class="saludo-usuario" (click)="mostrarMenu = !mostrarMenu">
+              Hola, {{ usuario.nombre }}
+            </span>
 
-      <h1>EL FÚTBOL SE VISTE<br>CON <span>PASIÓN</span></h1>
+            @if (mostrarMenu) {
+              <button class="cerrar-sesion" (click)="cerrarSesion()">
+                Cerrar sesión
+              </button>
+            }
+          </div>
+        } @else {
+          <a routerLink="/login">Iniciar sesión</a>
+        }
+      </nav>
+    </div>
+  </header>
 
-      <p>
-        Descubre camisetas actuales, equipaciones históricas
-        y diseños únicos de tus equipos favoritos.
-      </p>
+  <main>
 
-      <div class="bienvenida-botones">
-        <a href="#historico" class="boton">EXPLORAR CAMISETAS</a>
-        <a href="#personalizador" class="boton-secundario">CREAR MI EQUIPACIÓN</a>
+    <section id="inicio" class="bienvenida">
+      <div class="bienvenida-contenido">
+        <span class="etiqueta">CAMISFUT COLLECTION</span>
+
+        <h1>EL FÚTBOL SE VISTE<br>CON <span>PASIÓN</span></h1>
+
+        <p>
+          Descubre camisetas actuales, equipaciones históricas
+          y diseños únicos de tus equipos favoritos.
+        </p>
+
+        <div class="bienvenida-botones">
+          <a href="#historico" class="boton">EXPLORAR CAMISETAS</a>
+          <a href="#personalizador" class="boton-secundario">CREAR MI EQUIPACIÓN</a>
+        </div>
+
+        <div class="bienvenida-datos">
+          <div>
+            <strong>68</strong>
+            <span>Camisetas</span>
+          </div>
+          <div>
+            <strong>5</strong>
+            <span>Colecciones</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Pasión futbolera</span>
+          </div>
+        </div>
       </div>
 
-      <div class="bienvenida-datos">
-        <div>
-          <strong>68</strong>
-          <span>Camisetas</span>
+      <div class="bienvenida-visual">
+        <div class="visual-circulo"></div>
+        <div class="visual-texto">
+          <span>VISTE TUS COLORES</span>
+          <strong>FOOTBALL<br>IS LIFE</strong>
+          <span>CAMISFUT COLLECTION</span>
         </div>
-        <div>
-          <strong>5</strong>
-          <span>Colecciones</span>
-        </div>
-        <div>
-          <strong>100%</strong>
-          <span>Pasión futbolera</span>
-        </div>
+        <span class="visual-balon">⚽</span>
+      </div>
+    </section>
+
+    <section id="historico" class="seccion">
+      <app-archivo-historico></app-archivo-historico>
+    </section>
+
+    <section id="personalizador" class="seccion">
+      <app-personalizador-kit></app-personalizador-kit>
+    </section>
+
+    <section id="duelo" class="seccion">
+      <app-duelo-equipaciones></app-duelo-equipaciones>
+    </section>
+
+    <section id="chollos" class="seccion">
+      <app-chollos-futboleros></app-chollos-futboleros>
+    </section>
+
+    <section id="mapa" class="seccion">
+      <app-mapa-futbolero></app-mapa-futbolero>
+    </section>
+
+    <section id="ranking" class="seccion">
+      <app-ranking-aficion></app-ranking-aficion>
+    </section>
+
+    <section id="tallas" class="seccion">
+      <app-guia-de-tallas></app-guia-de-tallas>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="pie-contenido">
+      <div class="pie-marca">
+        <h2>⚽ CAMIS<span>FUT</span></h2>
+        <p>La pasión por el fútbol empieza por tu camiseta.</p>
+      </div>
+
+      <div class="pie-enlaces">
+        <a href="#inicio">Inicio</a>
+        <a href="#historico">Colección</a>
+        <a href="#personalizador">Personalizar</a>
+        <a href="#chollos">Ofertas</a>
       </div>
     </div>
 
-    <div class="bienvenida-visual">
-      <div class="visual-circulo"></div>
-      <div class="visual-texto">
-        <span>VISTE TUS COLORES</span>
-        <strong>FOOTBALL<br>IS LIFE</strong>
-        <span>CAMISFUT COLLECTION</span>
-      </div>
-      <span class="visual-balon">⚽</span>
+    <div class="pie-final">
+      <p>© 2026 CAMISFUT - Todos los derechos reservados</p>
+      <p>Hecho para los amantes del fútbol ⚽</p>
     </div>
-  </section>
+  </footer>
 
-  <!-- ARCHIVO HISTÓRICO -->
-  <section id="historico" class="seccion">
-    <app-archivo-historico></app-archivo-historico>
-  </section>
-
-  <!-- PERSONALIZADOR -->
-  <section id="personalizador" class="seccion">
-    <app-personalizador-kit></app-personalizador-kit>
-  </section>
-
-  <!-- COMPARADOR -->
-  <section id="duelo" class="seccion">
-    <app-duelo-equipaciones></app-duelo-equipaciones>
-  </section>
-
-  <!-- OFERTAS -->
-  <section id="chollos" class="seccion">
-    <app-chollos-futboleros></app-chollos-futboleros>
-  </section>
-
-  <!-- EQUIPOS -->
-  <section id="mapa" class="seccion">
-    <app-mapa-futbolero></app-mapa-futbolero>
-  </section>
-
-  <!-- RANKING -->
-  <section id="ranking" class="seccion">
-    <app-ranking-aficion></app-ranking-aficion>
-  </section>
-
-  <!-- GUÍA DE TALLAS -->
-  <section id="tallas" class="seccion">
-    <app-guia-de-tallas></app-guia-de-tallas>
-  </section>
-
-</main>
-
-<footer class="pie">
-  <div class="pie-contenido">
-    <div class="pie-marca">
-      <h2>⚽ CAMIS<span>FUT</span></h2>
-      <p>La pasión por el fútbol empieza por tu camiseta.</p>
-    </div>
-
-    <div class="pie-enlaces">
-      <a href="#inicio">Inicio</a>
-      <a href="#historico">Colección</a>
-      <a href="#personalizador">Personalizar</a>
-      <a href="#chollos">Ofertas</a>
-    </div>
-  </div>
-
-  <div class="pie-final">
-    <p>© 2026 CAMISFUT - Todos los derechos reservados</p>
-    <p>Hecho para los amantes del fútbol ⚽</p>
-  </div>
-</footer>
+}

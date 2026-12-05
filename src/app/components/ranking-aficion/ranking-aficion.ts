@@ -1,6 +1,8 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-ranking-aficion',
@@ -10,42 +12,77 @@ import { CommonModule } from '@angular/common';
   templateUrl: './ranking-aficion.html',
   styleUrl: './ranking-aficion.css'
 })
-export class RankingAficion {
+export class RankingAficion implements OnInit {
 
   busted: boolean = true;
 
+  api = 'http://localhost:8081/api/ranking';
+
   equipos = [
-    {
-      nombre: 'Sevilla FC',
-      logo: '/img/sevilla.png',
-      puntos: 950
-    },
-    {
-      nombre: 'Atlético de Madrid',
-      logo: '/img/atletico.png',
-      puntos: 900
-    },
-    {
-      nombre: 'Real Madrid',
-      logo: '/img/madrid.png',
-      puntos: 850
-    },
-    {
-      nombre: 'FC Barcelona',
-      logo: '/img/barcelona.png',
-      puntos: 800
-    },
-    {
-      nombre: 'Real Betis',
-      logo: '/img/betis.png',
-      puntos: 750
-    }
+    { nombre: 'Sevilla FC', logo: '/img/sevilla.png', puntos: 0 },
+    { nombre: 'Atlético de Madrid', logo: '/img/atletico.png', puntos: 0 },
+    { nombre: 'Real Madrid', logo: '/img/madrid.png', puntos: 0 },
+    { nombre: 'FC Barcelona', logo: '/img/barcelona.png', puntos: 0 },
+    { nombre: 'Real Betis', logo: '/img/betis.png', puntos: 0 }
   ];
 
-  votar(equipo: any): void {
-    equipo.puntos += 1;
+  miVoto: string | null = null;
+  mensaje = '';
+  cargando = false;
 
-    this.equipos.sort((a, b) => b.puntos - a.puntos);
+  constructor(private http: HttpClient, private auth: AuthService) {}
+
+  ngOnInit(): void {
+    this.cargarRanking();
+
+    const usuario = this.auth.obtenerUsuario();
+
+    if (usuario) {
+      this.http.get<any>(this.api + '/mi-voto/' + usuario.id).subscribe(res => {
+        this.miVoto = res.equipo || null;
+      });
+    }
   }
 
+  cargarRanking(): void {
+    this.http.get<any[]>(this.api).subscribe(datos => {
+      this.equipos.forEach(equipo => {
+        const dato = datos.find(d => d.nombre === equipo.nombre);
+        equipo.puntos = dato ? dato.puntos : 0;
+      });
+
+      this.equipos.sort((a, b) => b.puntos - a.puntos);
+    });
+  }
+
+  votar(equipo: any): void {
+    const usuario = this.auth.obtenerUsuario();
+
+    if (!usuario) {
+      this.mensaje = 'Debes iniciar sesión para votar.';
+      return;
+    }
+
+    if (this.cargando || this.miVoto === equipo.nombre) {
+      return;
+    }
+
+    this.cargando = true;
+
+    this.http.post(this.api, {
+      idUsuario: usuario.id,
+      equipo: equipo.nombre
+    }).subscribe({
+      next: () => {
+        this.miVoto = equipo.nombre;
+        this.mensaje = '¡Voto guardado correctamente!';
+        this.cargando = false;
+        this.cargarRanking();
+      },
+      error: () => {
+        this.mensaje = 'No se ha podido guardar el voto.';
+        this.cargando = false;
+      }
+    });
+  }
 }
